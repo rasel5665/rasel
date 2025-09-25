@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Rasel — Photography Portfolio</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d10; --surface:#12151a; --text:#e8edf2; --muted:#9aa7b3;
+      --primary:#00c2ff; --primary-2:#7cffc4; --accent:#ff7ab6;
+      --shadow:rgba(0,0,0,0.45); --card:rgba(255,255,255,0.06); --glass:rgba(18,21,26,0.55);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0; background:var(--bg); color:var(--text); font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{text-decoration:none; color:inherit}
+    img{display:block; max-width:100%; height:auto}
+
+    /* Hero */
+    .hero{min-height:92vh; position:relative; display:grid; place-items:center; overflow:hidden; isolation:isolate; background:#000}
+    .hero::before{
+      content:""; position:absolute; inset:0;
+      background-image:url("https://i.postimg.cc/2VxfNck1/Picsart-24-05-31-08-54-16-921-2.jpg");
+      background-size:cover; background-position:center;
+      filter:brightness(0.65) saturate(1.1); transform:scale(1.03);
+    }
+    .hero::after{
+      content:""; position:absolute; inset:0;
+      background:radial-gradient(1200px 500px at 15% 15%, #00e0ff22, transparent 60%),
+                 radial-gradient(1000px 500px at 85% 85%, #ff6bd622, transparent 60%);
+      mix-blend-mode:screen; pointer-events:none;
+    }
+    .hero-content{
+      position:relative; z-index:1; text-align:center; padding:2rem 1rem;
+      backdrop-filter:saturate(140%) blur(3px);
+      background:linear-gradient(180deg, transparent, var(--glass));
+      border-radius:18px; box-shadow:0 20px 60px var(--shadow);
+      max-width:980px; width:92%; border:1px solid #ffffff18;
+    }
+    .name{
+      font-size:clamp(2.2rem,5.5vw,4.8rem); font-weight:800; letter-spacing:.02em; line-height:1.05;
+      background:linear-gradient(90deg,#fff 40%, #a9f9ff, #ffc2e6); -webkit-background-clip:text; background-clip:text; color:transparent;
+      margin:.2rem 0 .8rem; text-shadow:0 2px 18px #00e0ff22;
+    }
+    .tagline{font-size:clamp(.95rem,2.2vw,1.15rem); color:var(--muted); margin:0 0 1.4rem}
+    .cta-row{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+
+    /* Buttons */
+    .btn{
+      position:relative; display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:.9rem 1.2rem; border-radius:12px; font-weight:600; color:#071318;
+      background:linear-gradient(180deg,var(--primary),#00a6d6);
+      box-shadow:0 8px 24px #00c2ff44, inset 0 1px 0 #ffffff66; border:1px solid #00e0ff66;
+      transition:transform .15s ease, box-shadow .3s ease, filter .2s ease, background .15s ease; cursor:pointer; overflow:hidden;
+    }
+    .btn:hover{transform:translateY(-2px); filter:saturate(115%)}
+    .btn:active{transform:translateY(0) scale(.98); background:linear-gradient(180deg,#7cffc4,#00d692)}
+    .btn.secondary{color:#fff; background:linear-gradient(180deg,#333a44,#242a31); border-color:#ffffff22; box-shadow:0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 #ffffff22}
+    .btn.secondary:active{background:linear-gradient(180deg,#445061,#2b323d)}
+    .btn .ripple{position:absolute; width:8px; height:8px; border-radius:50%; background:#fff; opacity:.6; transform:translate(-50%,-50%) scale(0); animation:ripple .6s ease-out forwards; pointer-events:none; mix-blend-mode:overlay}
+    @keyframes ripple{to{transform:translate(-50%,-50%) scale(18); opacity:0}}
+
+    /* Sections */
+    .section{max-width:1200px; margin:0 auto; padding:56px 20px}
+    .section h2{font-size:clamp(1.6rem,3.6vw,2.4rem); margin:0 0 18px}
+    .section p{color:var(--muted); margin:0 0 24px}
+
+    /* Gallery */
+    .gallery{display:grid; grid-template-columns:repeat(12,1fr); gap:16px}
+    .card{
+      grid-column:span 12; background:var(--card); border:1px solid #ffffff16; border-radius:14px; overflow:hidden;
+      box-shadow:0 12px 28px var(--shadow); transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease; cursor:pointer;
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:0 18px 42px rgba(0,224,255,.15); border-color:#00e0ff44}
+    .card img{width:100%; height:100%; aspect-ratio:4/3; object-fit:cover; filter:saturate(110%) contrast(1.02); transition:transform .6s ease, filter .3s ease}
+    .card:hover img{transform:scale(1.045); filter:saturate(115%)}
+    .card .meta{padding:10px 12px; display:flex; justify-content:space-between; align-items:center; background:linear-gradient(180deg, transparent, rgba(0,0,0,.35))}
+    .meta .label{color:var(--muted); font-size:.9rem}
+    @media (min-width:560px){ .card{grid-column:span 6} }
+    @media (min-width:900px){ .card{grid-column:span 4} }
+
+    /* Lightbox */
+    .lightbox{position:fixed; inset:0; background:rgba(0,0,0,.7); display:none; align-items:center; justify-content:center; padding:20px; z-index:50; backdrop-filter:blur(3px)}
+    .lightbox.open{display:flex}
+    .lightbox-content{position:relative; max-width:92vw; max-height:86vh; border-radius:14px; overflow:hidden; background:#0b0d10; box-shadow:0 20px 60px rgba(0,0,0,.6); border:1px solid #ffffff22}
+    .lightbox img{display:block; max-width:92vw; max-height:70vh; object-fit:contain; background:#000}
+    .lb-controls{display:flex; justify-content:space-between; align-items:center; padding:10px 12px; background:#0f1318}
+    .lb-btn{padding:.6rem .9rem; border-radius:10px; font-weight:600; cursor:pointer; background:linear-gradient(180deg,#333a44,#242a31); border:1px solid #ffffff22; color:#fff; transition:transform .15s ease, background .2s ease}
+    .lb-btn:hover{transform:translateY(-1px)}
+    .lb-btn:active{background:linear-gradient(180deg,#445061,#2b323d)}
+    .lb-close{position:absolute; top:10px; right:10px; padding:.5rem .7rem; border-radius:10px; background:#11161c; color:#fff; border:1px solid #ffffff22; cursor:pointer}
+
+    /* Footer / Contact */
+    footer{padding:46px 20px 60px; background:var(--surface); border-top:1px solid #ffffff16}
+    .contact{max-width:1200px; margin:0 auto; display:grid; gap:18px}
+    .contact-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .chip{display:inline-flex; align-items:center; gap:8px; padding:.7rem 1rem; border-radius:999px; background:#1a1f27; border:1px solid #ffffff16; color:#dfe7ee; transition:background .2s ease, transform .15s ease}
+    .chip:hover{background:#232a33; transform:translateY(-1px)}
+    .chip svg{width:18px; height:18px}
+    .sep{height:1px; background:#ffffff12; margin:16px 0}
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero" aria-label="Hero with background portrait">
+    <div class="hero-content">
+      <h1 class="name">Rasel</h1>
+      <p class="tagline">Photographer • Visual Storyteller</p>
+      <div class="cta-row">
+        <button class="btn" data-scroll="#photography">My Photography</button>
+        <a class="btn secondary" href="#contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- PHOTOGRAPHY -->
+  <section id="photography" class="section" aria-label="Photography gallery">
+    <h2>My photography</h2>
+    <p>Explore a curated selection of my photos. Click any image to view in full size.</p>
+
+    <div class="gallery" id="gallery">
+      <figure class="card" data-src="https://i.postimg.cc/2VxfNck1/Picsart-24-05-31-08-54-16-921-2.jpg" aria-label="Photo 1">
+        <img loading="lazy" src="https://i.postimg.cc/2VxfNck1/Picsart-24-05-31-08-54-16-921-2.jpg" alt="Rasel photo 1">
+        <figcaption class="meta"><span class="label">Portrait</span><span>01</span></figcaption>
+      </figure>
+      <figure class="card" data-src="https://i.postimg.cc/4mGTMkgC/Picsart-24-09-25-02-51-41-630.jpg" aria-label="Photo 2">
+        <img loading="lazy" src="https://i.postimg.cc/4mGTMkgC/Picsart-24-09-25-02-51-41-630.jpg" alt="Rasel photo 2">
+        <figcaption class="meta"><span class="label">Street</span><span>02</span></figcaption>
+      </figure>
+      <figure class="card" data-src="https://i.postimg.cc/w3Lp0xnc/Picsart-25-01-12-21-42-36-502.jpg" aria-label="Photo 3">
+        <img loading="lazy" src="https://i.postimg.cc/w3Lp0xnc/Picsart-25-01-12-21-42-36-502.jpg" alt="Rasel photo 3">
+        <figcaption class="meta"><span class="label">Mood</span><span>03</span></figcaption>
+      </figure>
+      <figure class="card" data-src="https://i.postimg.cc/64rx3zC1/Picsart-25-01-18-19-25-44-157.jpg" aria-label="Photo 4">
+        <img loading="lazy" src="https://i.postimg.cc/64rx3zC1/Picsart-25-01-18-19-25-44-157.jpg" alt="Rasel photo 4">
+        <figcaption class="meta"><span class="label">Travel</span><span>04</span></figcaption>
+      </figure>
+      <figure class="card" data-src="https://i.postimg.cc/phnHNPrv/Picsart-25-04-16-13-25-50-339.jpg" aria-label="Photo 5">
+        <img loading="lazy" src="https://i.postimg.cc/phnHNPrv/Picsart-25-04-16-13-25-50-339.jpg" alt="Rasel photo 5">
+        <figcaption class="meta"><span class="label">Nature</span><span>05</span></figcaption>
+      </figure>
+      <figure class="card" data-src="https://i.postimg.cc/Z9QSDWTj/Picsart-25-05-09-16-46-54-471.jpg" aria-label="Photo 6">
+        <img loading="lazy" src="https://i.postimg.cc/Z9QSDWTj/Picsart-25-05-09-16-46-54-471.jpg" alt="Rasel photo 6">
+        <figcaption class="meta"><span class="label">City</span><span>06</span></figcaption>
+      </figure>
+      <figure class="card" data-src="https://i.postimg.cc/BP9G4RPK/Picsart-25-08-11-11-31-45-888.jpg" aria-label="Photo 7">
+        <img loading="lazy" src="https://i.postimg.cc/BP9G4RPK/Picsart-25-08-11-11-31-45-888.jpg" alt="Rasel photo 7">
+        <figcaption class="meta"><span class="label">Night</span><span>07</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-content">
+      <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+      <img id="lbImage" src="" alt="Expanded photo view" />
+      <div class="lb-controls">
+        <button class="lb-btn" id="lbPrev">‹ Prev</button>
+        <button class="lb-btn" id="lbNext">Next ›</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <footer id="contact" aria-label="Contact and social links">
+    <div class="contact">
+      <h2>Contact</h2>
+      <div class="sep"></div>
+      <div class="contact-row">
+        <a class="chip" href="mailto:mohammadrasel5665@gmail.com" title="Email">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M4 6h16v12H4z" stroke="#a8b6c3" stroke-width="1.4"/><path d="M4 7l8 6 8-6" stroke="#a8b6c3" stroke-width="1.4"/></svg>
+          <span>mohammadrasel5665@gmail.com</span>
+        </a>
+
+        <a class="chip" href="https://www.facebook.com/ra.se.l.86572" target="_blank" rel="noopener" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M14 8h2V5h-2c-2 0-3 .9-3 3v2H9v3h2v6h3v-6h2l1-3h-3V8c0-.6.2-1 1-1Z" fill="#a8b6c3"/></svg>
+          <span>Facebook</span>
+        </a>
+
+        <a class="chip" href="https://wa.me/8801811511189" target="_blank" rel="noopener" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="none"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.6-1.2A9 9 0 1 0 12 3Z" stroke="#a8b6c3" stroke-width="1.2"/><path d="M8.7 9.5c.3-1 .8-.9 1.3 0 .5.9 1.2 1.7 2.1 2.4 1 .7 1.6.8 1.9.6.3-.2.7-.6 1 0 .4.6.6 1.4.2 1.8-.7.8-2.3.7-4.6-.6-2.4-1.4-3.9-3.4-3.9-4.9 0-.6.3-1 .7-1.3Z" fill="#a8b6c3"/></svg>
+          <span>WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Smooth scroll + ripple
+    document.querySelectorAll('[data-scroll]').forEach(btn=>{
+      btn.addEventListener('click', e=>{
+        const target = document.querySelector(btn.getAttribute('data-scroll'));
+        if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+        const rect = btn.getBoundingClientRect();
+        const ripple = document.createElement('span');
+        ripple.className = 'ripple';
+        ripple.style.left = (e.clientX - rect.left) + 'px';
+        ripple.style.top  = (e.clientY - rect.top) + 'px';
+        btn.appendChild(ripple);
+        setTimeout(()=>ripple.remove(), 600);
+      });
+    });
+
+    // Lightbox
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImage');
+    const lbPrev = document.getElementById('lbPrev');
+    const lbNext = document.getElementById('lbNext');
+    const lbClose = document.getElementById('lbClose');
+    let currentIndex = 0;
+
+    function openLightbox(index){
+      currentIndex = index;
+      lbImg.src = cards[currentIndex].dataset.src;
+      lb.classList.add('open');
+      lb.setAttribute('aria-hidden','false');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(){
+      lb.classList.remove('open');
+      lb.setAttribute('aria-hidden','true');
+      lbImg.src = '';
+      document.body.style.overflow = '';
+    }
+    function next(){ currentIndex = (currentIndex + 1) % cards.length; lbImg.src = cards[currentIndex].dataset.src; }
+    function prev(){ currentIndex = (currentIndex - 1 + cards.length) % cards.length; lbImg.src = cards[currentIndex].dataset.src; }
+
+    cards.forEach((card, i)=>{ card.addEventListener('click', ()=>openLightbox(i)); });
+    lbClose.addEventListener('click', closeLightbox);
+    lb.addEventListener('click', (e)=>{ if(e.target === lb) closeLightbox(); });
+    lbNext.addEventListener('click', next);
+    lbPrev.addEventListener('click', prev);
+    window.addEventListener('keydown', (e)=>{
+      if(!lb.classList.contains('open')) return;
+      if(e.key === 'Escape') closeLightbox();
+      if(e.key === 'ArrowRight') next();
+      if(e.key === 'ArrowLeft') prev();
+    });
+  </script>
+</body>
+</html>
